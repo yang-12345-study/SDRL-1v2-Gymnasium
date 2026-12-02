@@ -1,0 +1,2 @@
+* text=auto eol=lf
+src/**/data/banks/*.json -text -diff

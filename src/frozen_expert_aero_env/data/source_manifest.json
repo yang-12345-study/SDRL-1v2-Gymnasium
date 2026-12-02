@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "domain": "aero",
+  "purpose": "Integrity manifest for the English standalone domain release.",
+  "original_files_unchanged": false,
+  "changes": "Current Pure and PN residual training use the same Pure reward. PN action composition and physics are retained. Casebanks and historical initial references are unchanged.",
+  "frozen_files": [
+    {
+      "path": "_frozen/audit_utils.py",
+      "bytes": 715,
+      "sha256": "5814cc4aeaab4b54de3be216c64676a3fb344847edb9ed1b8b13b9c85141e080"
+    },
+    {
+      "path": "_frozen/external_env.py",
+      "bytes": 3711,
+      "sha256": "433feff114856d206fdc15834a2877cf89615c68af48a04f7f46e5a4d44370a3"
+    },
+    {
+      "path": "_frozen/pn_control.py",
+      "bytes": 2439,
+      "sha256": "65294028f2c58b07b93acd59c79f3b88247af2af399cf5e3c532f989b02e0f13"
+    },
+    {
+      "path": "_frozen/reward_trace.py",
+      "bytes": 2208,
+      "sha256": "6f612272c6ee18fe898e5ce4b601784415efb743c4f37c1d3c86d32001df2dfd"
+    },
+    {
+      "path": "_frozen/source/env/3d_aero/model1_pursuit_evasion_gym_3d_pure_rl_aero_h2500_aligned.py",
+      "bytes": 23360,
+      "sha256": "9a1f8593e6ab1e80dab424b34379f8fa68f24b1e075955a089d8345908e2228f"
+    },
+    {
+      "path": "_frozen/source/sns_base_env.py",
+      "bytes": 7652,
+      "sha256": "342742a817bd82628d2353b774294cdb1df8236fc3574b53f3983664af93d418",
+      "byte_identical": false
+    },
+    {
+      "path": "data/banks/aero_initial_reference.json",
+      "bytes": 117892,
+      "sha256": "3b95b820632398c32ab33161717889f5720b5cff4f48084acaff1ad54405c6a6"
+    },
+    {
+      "path": "data/banks/common_aero_easy.json",
+      "bytes": 160673,
+      "sha256": "838f3d9f76325af46edbe5df985e052124c14003a5d8c1aec3d2318bad2a7db0"
+    },
+    {
+      "path": "data/banks/common_aero_hard.json",
+      "bytes": 160673,
+      "sha256": "ead4c291274b17116a9f1f3026f1ae092912308c983de755b3b0f4dffecf129d"
+    },
+    {
+      "path": "data/banks/common_aero_medium.json",
+      "bytes": 162673,
+      "sha256": "47787dbf71e71b4de0ac5e6d2cab12bbb68cd6c8561457a4db9ad4d709f22d77"
+    }
+  ]
+}

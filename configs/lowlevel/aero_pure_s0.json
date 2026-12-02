@@ -1,0 +1,50 @@
+{
+  "job_id": "aero_pure_s0",
+  "domain": "aero",
+  "variant": "pure",
+  "reward_variant": "pure",
+  "train_band": "medium",
+  "width": 256,
+  "seed": 0,
+  "physical_budget": 5000000,
+  "n_envs": 4,
+  "model_seed": 0,
+  "worker_seeds": [
+    1084000000,
+    1084007919,
+    1084015838,
+    1084023757
+  ],
+  "reset_seed": 1086000000,
+  "noise_level": "N0",
+  "noise_seed": 1090000000,
+  "checkpoint_physical_interval": 500000,
+  "development_band": "medium",
+  "development_scenario_seed": 1129000000,
+  "development_reset_seed": 1131000000,
+  "development_episodes": 20,
+  "output": "outputs/lowlevel/aero_pure_s0",
+  "selection": "fixed_final_budget",
+  "smoke_only": false,
+  "vector_backend": "subproc",
+  "action_contract": "direct_complete_action_no_PN",
+  "pn_noise_permission": "true_core_state_pn__policy_measurement_noise_only",
+  "ppo": {
+    "learning_rate": 0.0003,
+    "gamma": 0.999,
+    "gae_lambda": 0.95,
+    "n_steps": 2048,
+    "batch_size": 512,
+    "n_epochs": 10,
+    "ent_coef": 0.004,
+    "clip_range": 0.2
+  },
+  "study": "shared_reward_training",
+  "action_structure": "direct",
+  "pn_config": {
+    "N": 3.0,
+    "pn_clip_ratio": 0.6,
+    "residual_ratio": 0.6
+  },
+  "start_method": "spawn"
+}

@@ -1,0 +1,50 @@
+{
+  "job_id": "3d_pure_s2",
+  "domain": "3d",
+  "variant": "pure",
+  "reward_variant": "pure",
+  "train_band": "medium",
+  "width": 256,
+  "seed": 2,
+  "physical_budget": 5000000,
+  "n_envs": 4,
+  "model_seed": 2,
+  "worker_seeds": [
+    1059000000,
+    1059007919,
+    1059015838,
+    1059023757
+  ],
+  "reset_seed": 1066000000,
+  "noise_level": "N0",
+  "noise_seed": 1068000000,
+  "checkpoint_physical_interval": 500000,
+  "development_band": "medium",
+  "development_scenario_seed": 1070000000,
+  "development_reset_seed": 1071000000,
+  "development_episodes": 20,
+  "output": "outputs/lowlevel/3d_pure_s2",
+  "selection": "fixed_final_budget",
+  "smoke_only": false,
+  "vector_backend": "subproc",
+  "action_contract": "direct_complete_action_no_PN",
+  "pn_noise_permission": "true_core_state_pn__policy_measurement_noise_only",
+  "ppo": {
+    "learning_rate": 0.0003,
+    "gamma": 0.999,
+    "gae_lambda": 0.95,
+    "n_steps": 2048,
+    "batch_size": 512,
+    "n_epochs": 10,
+    "ent_coef": 0.004,
+    "clip_range": 0.2
+  },
+  "study": "shared_reward_training",
+  "action_structure": "direct",
+  "pn_config": {
+    "N": 3.0,
+    "pn_clip_ratio": 1.0,
+    "residual_ratio": 0.35
+  },
+  "start_method": "spawn"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "PASS_TWO_STAGE_INTEGRATION",
+  "scope": "Short actual training checks; not formal weights or paper results.",
+  "runs": [
+    {
+      "domain": "3d",
+      "lowlevel_runs": 2,
+      "lowlevel_steps_each": 256,
+      "lowlevel_reward": "pure",
+      "sdrl_physical_steps": 640,
+      "sdrl_controller_decisions": 128,
+      "sdrl_input_dimensions": 34,
+      "gate_workers": 4,
+      "sdrl_optimizer_steps": 2,
+      "frozen_experts_and_normalizers": "PASS",
+      "physical_step_accounting": "PASS",
+      "save_load_verification": "PASS"
+    },
+    {
+      "domain": "aero",
+      "lowlevel_runs": 2,
+      "lowlevel_steps_each": 256,
+      "lowlevel_reward": "pure",
+      "sdrl_physical_steps": 640,
+      "sdrl_controller_decisions": 128,
+      "sdrl_input_dimensions": 44,
+      "gate_workers": 4,
+      "sdrl_optimizer_steps": 2,
+      "frozen_experts_and_normalizers": "PASS",
+      "physical_step_accounting": "PASS",
+      "save_load_verification": "PASS"
+    }
+  ]
+}
