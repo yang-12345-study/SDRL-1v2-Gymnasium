@@ -17,7 +17,6 @@
 | tests/ | Original physics parity, shared-reward action matching, paired configurations, and smoke-expert rejection |
 | weights/ | Published parameters of the reported experts, selectors and Aero PPO baselines |
 | docs/paper_parameters.md | Scene, observation, PPO, reward and baseline settings of the reported models |
-| docs/paper_checkpoints.json | PPO settings and interaction counts read from each published checkpoint |
 | docs/source_provenance.json | Source origins and adaptation scope |
 | docs/validation/ | Actual release check results |
 | assets/README.md | Runtime-generated expert manifests; model files live in completed output directories |

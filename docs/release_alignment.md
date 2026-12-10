@@ -51,8 +51,8 @@ Original run metadata and checkpoint files are retained unchanged.
 
 ## Published model settings
 
-- [Checkpoint settings and actual counters](paper_checkpoints.json).
 - [Environment and model parameters](paper_parameters.md).
+- [Current shared-reward training configurations](../configs/lowlevel/ and ../configs/sdrl/).
 
 ## Archived training supports
 

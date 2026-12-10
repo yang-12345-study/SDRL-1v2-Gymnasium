@@ -25,7 +25,6 @@ See the [paper protocol and published checkpoint settings](docs/release_alignmen
 |---|---|
 | [`weights/`](weights/README.md) | Parameters of the reported models: the two experts and SDRL-NN for Gym 3D and Gym Aero, and the two single-policy Aero PPO baselines. Expert and selector models as plain numpy arrays (`weights.npz` + `model.json`) and as the original training checkpoint and normalizer. |
 | [`docs/paper_parameters.md`](docs/paper_parameters.md) | All settings of the reported models: scene ranges, observation layout, released selector input, PPO settings, reward coefficients, interaction steps, baseline configurations. Each entry names the source file that implements it. |
-| [`docs/paper_checkpoints.json`](docs/paper_checkpoints.json) | The PPO settings and interaction counts of every published checkpoint, read from the checkpoint files. |
 | `src/frozen_expert_3d_env/`, `src/frozen_expert_aero_env/` | The two environments: original physics, scenario sampler (train set and test set), PN control, and fixed case banks with 1,000 cases per source support. |
 | `src/sdrl_gym/` | Training code: low-level experts (`train_lowlevel.py`), expert registration (`register_experts.py`), selector (`train_sdrl.py`), frozen-expert runtime and selector features (`gate_runtime.py`). |
 | `configs/lowlevel/`, `configs/sdrl/` | Training configurations of the shared-reward code release (see the note below). |
@@ -97,8 +96,9 @@ The training code in `src/sdrl_gym/` and the files in `configs/` are the **share
 both experts use the Pure reward, all models use the train-set development support with 4 workers for 5,000,000 steps. These
 defaults are **not** the settings of the published checkpoints, which differ in training distribution,
 worker count, rollout length, entropy coefficient and the Residual reward. To reproduce or inspect a
-published model, use the settings in [`docs/paper_parameters.md`](docs/paper_parameters.md) and
-[`docs/paper_checkpoints.json`](docs/paper_checkpoints.json).
+models with the shared-reward code, use the settings in [`docs/paper_parameters.md`](docs/paper_parameters.md)
+and the configurations in `configs/lowlevel/` and `configs/sdrl/`. Published checkpoint step counts are
+listed separately in the model tables above.
 
 ## Using the published parameters
 

@@ -38,8 +38,7 @@ then the dense layers with the listed activations. The `.zip` and `.pkl` files a
 artifacts for anyone who prefers to load them with the original training library.
 
 The selectors are discrete: output 0 selects `expert0`, output 1 selects `expert1`. A selection is made
-once every five physical steps. Training budgets of these checkpoints are listed in the repository
-README under "Training budgets of the reported checkpoints"; the PPO settings of every checkpoint are in
-[`docs/paper_checkpoints.json`](../docs/paper_checkpoints.json) and
-[`docs/paper_parameters.md`](../docs/paper_parameters.md).
+once every five physical steps. Published checkpoint step counts are listed in the repository README;
+the current shared-reward PPO settings are in [`docs/paper_parameters.md`](../docs/paper_parameters.md)
+and the training configurations under `configs/`.
 

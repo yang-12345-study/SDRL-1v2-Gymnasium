@@ -2,9 +2,8 @@
 
 This page lists the environment, observation, training and baseline parameters of the Gym 3D kinematic
 and Gym Aero dynamic models reported in the paper. Each entry names the file in this
-repository that implements it. The PPO settings of every published checkpoint are also stored in
-machine-readable form in [`paper_checkpoints.json`](paper_checkpoints.json), read directly from the
-checkpoint files under [`weights/`](../weights/README.md).
+repository that implements it. The current low-level training configurations are in [`configs/lowlevel/`](../configs/lowlevel/);
+published checkpoint step counts are listed in the budget table below.
 
 Notation: Kin. = Gym 3D kinematic, Aero = Gym Aero dynamic. Pure RL is the direct-control expert
 (`expert0`), Residual RL is the PN-plus-residual expert (`expert1`), SDRL-NN is the neural selector (`nn`).
@@ -164,34 +163,30 @@ experts and adds no PPO updates.
 
 **Reward coefficients.** Symbols follow the reward definition of the paper. The "code name" column gives
 the parameter in the dataclass of `src/<env>/_frozen/source/<model1>`; `make_params` in
-`sns_base_env.py` sets the Pure values.
+`sns_base_env.py` sets the shared Pure-reward values used by both expert roles in the repository's current training code and configurations.
 
-| Reward term | Code name | Pure / SDRL-NN | Residual |
-|---|---|---:|---:|
-| Goal reward $`B`$ | `R_GOAL` | 1,000 | 1,000 |
-| Arrival-time bonus $`E`$ | `goal_time_w` | 1,500 | 500 |
-| Capture / boundary penalty $`C`$ | `R_CAUGHT`, `R_OOB` | 220 | 220 |
-| Ground / timeout penalty $`F`$ | `R_CRASH` (Aero), `R_TIMEOUT` | 500 | 500 |
-| Remaining-distance weight $`D`$ | `timeout_dist_w` | 400 | 400 |
-| Goal-progress weight | `progress_w` | 2.4 | 0.8 |
-| Heading-alignment weight | `align_w` | 1.1 | 0.8 |
-| Threat weight | `danger_w` | 0.4 | 2.2 |
-| Separation-progress weight | `safety_w` | 0.10 | 0.55 |
-| Danger-distance penalty | `danger_dist_penalty_w` | 0.5 | 1.1 |
-| Per-step cost | `step_cost` | 0.08 | 0.03 |
-| Acceleration cost $`\lambda_a`$ | `ctrl_cost` | 0.08 | 0.08 |
-| Command-change cost $`\lambda_j`$ | `jerk_cost_w` | 0.08 | 0.08 |
-| Input-square cost $`\lambda_u`$ | literal `0.01 * (uy**2 + uz**2)` in `step` | 0.01 | 0.01 |
-| Goal LOS-rate penalty | `los_rate_goal_w` | 0.5 | 0.5 |
-| Center-line weights ($`y, z`$) | `centerline_y_w`, `centerline_z_w` | 0.35, 0.35 | 0.35, 0.35 |
-| Aero saturation cost in $`q_t`$ | `aero_sat_cost` | 0.08 | 0.08 |
-| Aero energy cost in $`q_t`$ | `energy_cost` | 0.04 | 0.04 |
+| Reward term | Code name | Shared Pure reward (both expert roles) |
+|---|---|---:|
+| Goal reward $`B`$ | `R_GOAL` | 1,000 |
+| Arrival-time bonus $`E`$ | `goal_time_w` | 1,500 |
+| Capture / boundary penalty $`C`$ | `R_CAUGHT`, `R_OOB` | 220 |
+| Ground / timeout penalty $`F`$ | `R_CRASH` (Aero), `R_TIMEOUT` | 500 |
+| Remaining-distance weight $`D`$ | `timeout_dist_w` | 400 |
+| Goal-progress weight | `progress_w` | 2.4 |
+| Heading-alignment weight | `align_w` | 1.1 |
+| Threat weight | `danger_w` | 0.4 |
+| Separation-progress weight | `safety_w` | 0.10 |
+| Danger-distance penalty | `danger_dist_penalty_w` | 0.5 |
+| Per-step cost | `step_cost` | 0.08 |
+| Acceleration cost $`\lambda_a`$ | `ctrl_cost` | 0.08 |
+| Command-change cost $`\lambda_j`$ | `jerk_cost_w` | 0.08 |
+| Input-square cost $`\lambda_u`$ | literal `0.01 * (uy**2 + uz**2)` in `step` | 0.01 |
+| Goal LOS-rate penalty | `los_rate_goal_w` | 0.5 |
+| Center-line weights ($`y, z`$) | `centerline_y_w`, `centerline_z_w` | 0.35, 0.35 |
+| Aero saturation cost in $`q_t`$ | `aero_sat_cost` | 0.08 |
+| Aero energy cost in $`q_t`$ | `energy_cost` | 0.04 |
 
-The Residual column is the reward the published Residual RL checkpoints (`weights/gym_*/expert1`) were
-trained with. The training code in `src/sdrl_gym/` is the shared-reward release described in
-[reward_and_actions.md](reward_and_actions.md): it trains both experts with the Pure column. The selector
-sums environment rewards within its decision window using the Pure weights. The executable
-reward definition remains in the runtime and saved configuration.
+Every low-level configuration in `configs/lowlevel/` sets `reward_variant: pure` for both Pure and PN-residual roles. The current SDRL code sums the same Pure environment reward over its decision window.
 
 **Environment interaction steps of the published checkpoints.** Counts are underlying environment
 transitions summed over workers. The SDRL total is Pure + Residual + selector; selector decisions are not
@@ -223,7 +218,7 @@ same counts.
 **Configurations shipped in `configs/`.** The files in `configs/lowlevel/` and `configs/sdrl/` are the
 defaults of the shared-reward training release (train-set development support, 4 workers, 5,000,000 steps); they are not the
 settings of the published checkpoints. The settings of the published checkpoints are the tables above
-and `paper_checkpoints.json`.
+and `configs/lowlevel/` and `configs/sdrl/`.
 
 ## Baseline configurations
 
@@ -248,7 +243,7 @@ selection window is $`H = 5`$ (0.25 s), except for HRL's variable duration. MoE 
 rate 3×10⁻⁴, $`\gamma = 0.999`$, GAE $`\lambda = 0.95`$, clipping range 0.2, entropy coefficient 0.01, four
 parallel environments, rollout length 512 per environment, batch size 512 and 10 epochs.
 
-Published checkpoint counters are listed in the budget section and in `paper_checkpoints.json`.
+Published checkpoint counters are listed in the budget section above.
 
 The rule-extraction settings and the frozen rules are documented in the MuJoCo
 repository under [`llm_rules/`](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo/tree/main/llm_rules).
