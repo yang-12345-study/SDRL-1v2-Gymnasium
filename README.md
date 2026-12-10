@@ -15,18 +15,18 @@ a high-level selector:
 
 This repository publishes parameters and settings only; it contains no evaluation results.
 
-The [manuscript protocol and release alignment record](docs/release_alignment.md) distinguishes
-train/test roles, the requested 1,000-case rule sets and extended selector inputs from the
-actual archived runs and checkpoints. It also records the baseline-selection limitation.
+The paper uses a **train set** and a held-out **test set**. The train set is used for expert and selector training and rule development; the test set is used for final evaluation.
+
+See the [paper protocol and published checkpoint settings](docs/release_alignment.md).
 
 ## What is in this repository
 
 | Path | Content |
 |---|---|
-| [`weights/`](weights/README.md) | Parameters of the reported models: the two experts and SDRL-NN for Gym 3D and Gym Aero, and the two single-policy Aero PPO baselines. Each model as plain numpy arrays (`weights.npz` + `model.json`) and as the original training checkpoint and normalizer. |
+| [`weights/`](weights/README.md) | Parameters of the reported models: the two experts and SDRL-NN for Gym 3D and Gym Aero, and the two single-policy Aero PPO baselines. Expert and selector models as plain numpy arrays (`weights.npz` + `model.json`) and as the original training checkpoint and normalizer. |
 | [`docs/paper_parameters.md`](docs/paper_parameters.md) | All settings of the reported models: scene ranges, observation layout, released selector input, PPO settings, reward coefficients, interaction steps, baseline configurations. Each entry names the source file that implements it. |
 | [`docs/paper_checkpoints.json`](docs/paper_checkpoints.json) | The PPO settings and interaction counts of every published checkpoint, read from the checkpoint files. |
-| `src/frozen_expert_3d_env/`, `src/frozen_expert_aero_env/` | The two environments: original physics, scenario sampler (train-set supports and test set), PN control, and fixed case banks with 1,000 cases per source support. |
+| `src/frozen_expert_3d_env/`, `src/frozen_expert_aero_env/` | The two environments: original physics, scenario sampler (train set and test set), PN control, and fixed case banks with 1,000 cases per source support. |
 | `src/sdrl_gym/` | Training code: low-level experts (`train_lowlevel.py`), expert registration (`register_experts.py`), selector (`train_sdrl.py`), frozen-expert runtime and selector features (`gate_runtime.py`). |
 | `configs/lowlevel/`, `configs/sdrl/` | Training configurations of the shared-reward code release (see the note below). |
 | `scripts/`, `tests/` | Short end-to-end integration check and unit tests. |
@@ -34,32 +34,42 @@ actual archived runs and checkpoints. It also records the baseline-selection lim
 
 ## Reported models at a glance
 
-| Model | Directory | Input | Output | Hidden layers | Training data | Environment steps |
+| Model | Directory | Input | Output | Hidden layers | Training data | Actual published checkpoint steps |
 |---|---|---:|---|---|---|---:|
-| Gym 3D Pure RL | `weights/gym_3d/expert0` | 28 | 2 continuous | 256, 256 | Train set: expert split | 5,013,504 |
-| Gym 3D Residual RL | `weights/gym_3d/expert1` | 28 | 2 continuous (residual) | 256, 256 | Train set: expert split | 34,000,000 |
-| Gym 3D SDRL-NN | `weights/gym_3d/nn` | 34 | 1 of 2 experts | 256, 256 | Train set: selector/development split | 16,015,586 |
-| Gym Aero Pure RL | `weights/gym_aero/expert0` | 38 | 2 continuous | 256, 256 | Train set: expert split | 8,000,000 |
-| Gym Aero Residual RL | `weights/gym_aero/expert1` | 38 | 2 continuous (residual) | 256, 256 | Train set: expert split | 23,000,000 |
-| Gym Aero SDRL-NN | `weights/gym_aero/nn` | 44 | 1 of 2 experts | 256, 256 | Train set: selector/development split | 6,050,703 |
-| Aero Pure PPO baseline | `weights/baselines/aero_pure_24M` | 38 | 2 continuous | 459, 459 | Train set: selector/development split | 24,002,560 |
-| Aero Residual PPO baseline | `weights/baselines/aero_residual_24M` | 38 | 2 continuous (residual) | 459, 459 | Train set: selector/development split | 24,018,944 |
+| Gym 3D Pure RL | `weights/gym_3d/expert0` | 28 | 2 continuous | 256, 256 | Train set | 5,013,504 |
+| Gym 3D Residual RL | `weights/gym_3d/expert1` | 28 | 2 continuous (residual) | 256, 256 | Train set | 34,000,000 |
+| Gym 3D SDRL-NN | `weights/gym_3d/nn` | 34 | 1 of 2 experts | 256, 256 | Train set | 16,015,586 |
+| Gym Aero Pure RL | `weights/gym_aero/expert0` | 38 | 2 continuous | 256, 256 | Train set | 8,000,000 |
+| Gym Aero Residual RL | `weights/gym_aero/expert1` | 38 | 2 continuous (residual) | 256, 256 | Train set | 23,000,000 |
+| Gym Aero SDRL-NN | `weights/gym_aero/nn` | 44 | 1 of 2 experts | 256, 256 | Train set | 6,050,703 |
+| Aero Pure PPO baseline | `weights/baselines/aero_pure_24M` | 38 | 2 continuous | 459, 459 | Train set | 24,002,560 |
+| Aero Residual PPO baseline | `weights/baselines/aero_residual_24M` | 38 | 2 continuous (residual) | 459, 459 | Train set | 24,018,944 |
 
 ### Interaction budget and comparison target
 
-| Environment | Pure RL | Residual RL | SDRL-NN selector | SDRL total / comparison budget target |
+| Environment | Pure RL | Residual RL | SDRL-NN selector | Independent baseline training budget required by the paper |
 |---|---:|---:|---:|---:|
 | Gym 3D | 5,013,504 | 34,000,000 | 16,015,586 | 55,029,090 |
 | Gym Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 | MuJoCo 3D | 18,022,400 | 8,028,160 | 7,007,816 | 33,058,376 |
 | MuJoCo Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 
+| Published checkpoint | Actual published checkpoint steps |
+|---|---:|
+| Aero Pure PPO (`aero_pure_24M`) | 24,002,560 |
+| Aero Residual PPO (`aero_residual_24M`) | 24,018,944 |
+| `mujoco_3d_pure_48M` | 48,005,120 |
+| `mujoco_3d_residual_48M` | 48,005,120 |
+
+The paper's independent-baseline budget equals the two experts' steps plus the selector's steps.
+The actual-checkpoint column records the released files' counters; it does not claim that those files meet the required budget.
+
 
 ### Main settings
 
 | Item | Value |
 |---|---|
-| Scenes | separate train-set supports and a test set of difficulty factor, heading offset, interceptor and goal distance; goal radius 20 m, capture radius 80 m, boundary 12 km, 100 s limit, 2 interceptors with PN $N = 3$ |
+| Scenes | train set and held-out test set of difficulty factor, heading offset, interceptor and goal distance; goal radius 20 m, capture radius 80 m, boundary 12 km, 100 s limit, 2 interceptors with PN $N = 3$ |
 | Expert input | 28 values (Gym 3D) or 38 values (Gym Aero): goal and both interceptors as range, range rate, LOS vector and LOS rate, plus attitude and realized acceleration; Aero adds speed, air density, available accelerations, interceptor speeds and authority, lateral position and altitude error |
 | Selector input | expert input + Pure command (2) + complete Residual command (2) + their difference (2) = 34 / 44 |
 | PPO, Pure RL | lr 3×10⁻⁴ (linear decay in Aero), γ 0.999, GAE 0.95, 16 / 20 workers × 2,048, batch 512, 10 epochs, clip 0.2, entropy 0.01 |
@@ -70,6 +80,16 @@ actual archived runs and checkpoints. It also records the baseline-selection lim
 
 Full tables, with the code location of every value, are in
 [`docs/paper_parameters.md`](docs/paper_parameters.md).
+
+### Selector input
+
+The selector input concatenates the current observation, the two experts' complete candidate commands, and their difference:
+
+```math
+x_t = [o_t, a_P, a_R, a_R-a_P].
+```
+
+Its dimension is 34 for Gym 3D and 44 for Gym Aero.
 
 ### Published checkpoints and the shipped training configurations
 
@@ -82,7 +102,7 @@ published model, use the settings in [`docs/paper_parameters.md`](docs/paper_par
 
 ## Using the published parameters
 
-Each directory under `weights/` contains:
+Each expert or selector directory under `weights/` contains:
 
 - `weights.npz` + `model.json`: layer weights, biases and observation-normalization statistics as plain
   arrays, with layer sizes and activations. Enough to run the policy with numpy alone: normalize the
