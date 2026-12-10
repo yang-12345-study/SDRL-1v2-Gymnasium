@@ -1,0 +1,18 @@
+{
+  "physical_steps": 24018944,
+  "optimizer_updates": 7330,
+  "semantics": "completed prior rollout and its PPO update",
+  "train_band": "medium",
+  "source_manifest_sha256": "a64ec9b9af25ac0a0a2d8cc25494912b985444411725b9a55e871befcd846399",
+  "files": {
+    "rng_workers.pkl": "5541bc4190389267e2da02bd280eb991656a8b88c86228f266f003ef59b5040b",
+    "model.zip": "f5f22c8c559fa814b065cc8e0c3a562993ffc2666bd6c00825b7f64c00abba58",
+    "normalizer.pkl": "1f84ec7b3200a397c1613827338b3547e4e5fad681be44cf1d3a47310336b746"
+  },
+  "save_load_tensors_verified": true,
+  "optimizer_saved_in_SB3_zip": true,
+  "optimizer_reload_exact": true,
+  "normalizer_reload_exact": true,
+  "rng_restored_after_save_load": true,
+  "exact_process_rollout_restore_exercised": false
+}

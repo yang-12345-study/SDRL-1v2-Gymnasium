@@ -1,0 +1,38 @@
+{
+ "name": "gym_3d/expert1",
+ "input": 28,
+ "normalize": true,
+ "epsilon": 1e-08,
+ "clip": 10.0,
+ "layers": [
+  {
+   "in": 28,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 2,
+   "activation": 0
+  }
+ ],
+ "lstm": null,
+ "sources": [
+  {
+   "sha256": "0cd023959307b788e3122b06b1bfb78ff24c3ef793abf8e04ad3b7cc2d0e83ed",
+   "source": "timing_nn_vs_llm_20261202/runtime/assets/3d/pn_residual/model.zip"
+  },
+  {
+   "sha256": "d26039dc755388fc76cbcca3043809d64db88c56bf14f8309cca679f242feb6a",
+   "source": "timing_nn_vs_llm_20261202/runtime/assets/3d/pn_residual/normalizer.pkl"
+  }
+ ],
+ "action": "continuous",
+ "nvec": [],
+ "weights_sha256": "1b3bf8337588a4715a68b6e3b979c465f8a95b9ad091ac741711cbc4294a5998"
+}

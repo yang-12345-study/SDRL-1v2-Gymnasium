@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdrl-1v2-gymnasium"
+version = "0.1.0"
+description = "Shared-reward 3D/Aero Pure, PN residual, and SDRL training"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = ["numpy==1.26.0", "gymnasium==1.2.3"]
+
+[project.optional-dependencies]
+train = ["stable-baselines3==2.8.0", "torch>=2.5,<3", "cloudpickle>=3"]
+test = ["pytest>=8,<9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sdrl_gym*", "frozen_expert_3d_env*", "frozen_expert_aero_env*"]
+
+[tool.setuptools.package-data]
+sdrl_gym = ["noise_spec.json"]
+frozen_expert_3d_env = ["_frozen/*.py", "_frozen/source/*.py", "_frozen/source/env/3d/*.py", "data/*.json", "data/banks/*.json"]
+frozen_expert_aero_env = ["_frozen/*.py", "_frozen/source/*.py", "_frozen/source/env/3d_aero/*.py", "data/*.json", "data/banks/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

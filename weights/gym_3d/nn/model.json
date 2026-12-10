@@ -1,0 +1,40 @@
+{
+ "name": "gym_3d/nn",
+ "input": 34,
+ "normalize": true,
+ "epsilon": 1e-08,
+ "clip": 10.0,
+ "layers": [
+  {
+   "in": 34,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 2,
+   "activation": 0
+  }
+ ],
+ "lstm": null,
+ "sources": [
+  {
+   "sha256": "dae23a56c34b3cefc1c8dd42743e4f93a3fef2f03f8614a0bf5c9fd7199ca71d",
+   "source": "timing_nn_vs_llm_20261202/runtime/frozen/3d/cps_nn.zip"
+  },
+  {
+   "sha256": "dd51fed06912a3e39c9ed696e0f08536e56d70ff4e316f349c1a7cf74da2d912",
+   "source": "timing_nn_vs_llm_20261202/runtime/frozen/3d/cps_nn_vecnormalize.pkl"
+  }
+ ],
+ "action": "discrete",
+ "nvec": [
+  2
+ ],
+ "weights_sha256": "dde7ef228ddae04b0cdb50a376795301cc7ce81f809419d329b6731dbe23d0b0"
+}

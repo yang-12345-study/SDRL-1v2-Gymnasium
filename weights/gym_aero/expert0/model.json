@@ -1,0 +1,38 @@
+{
+ "name": "gym_aero/expert0",
+ "input": 38,
+ "normalize": true,
+ "epsilon": 1e-08,
+ "clip": 10.0,
+ "layers": [
+  {
+   "in": 38,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 256,
+   "activation": 1
+  },
+  {
+   "in": 256,
+   "out": 2,
+   "activation": 0
+  }
+ ],
+ "lstm": null,
+ "sources": [
+  {
+   "sha256": "7d8c5a675ff76fcd751e8c11b87426ac141f6fa1682a5a0b17a42d6a5c22b524",
+   "source": "timing_nn_vs_llm_20261202/runtime/assets/aero/pure/model.zip"
+  },
+  {
+   "sha256": "9b8e0f6889aab40c913984a7297020a2688554018f3632764ce1536dbc28926e",
+   "source": "timing_nn_vs_llm_20261202/runtime/assets/aero/pure/normalizer.pkl"
+  }
+ ],
+ "action": "continuous",
+ "nvec": [],
+ "weights_sha256": "5a1313197c858e0da600908a7aef9e007236f2983ac1747542cab68e5d67fd74"
+}
