@@ -43,4 +43,3 @@ README under "Training budgets of the reported checkpoints"; the PPO settings of
 [`docs/paper_checkpoints.json`](../docs/paper_checkpoints.json) and
 [`docs/paper_parameters.md`](../docs/paper_parameters.md).
 
-`SHA256SUMS` covers every file here.
