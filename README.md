@@ -45,11 +45,6 @@ actual archived runs and checkpoints. It also records the baseline-selection lim
 | Aero Pure PPO baseline | `weights/baselines/aero_pure_24M` | 38 | 2 continuous | 459, 459 | Train set: selector/development split | 24,002,560 |
 | Aero Residual PPO baseline | `weights/baselines/aero_residual_24M` | 38 | 2 continuous (residual) | 459, 459 | Train set: selector/development split | 24,018,944 |
 
-SDRL total interaction steps (Pure + Residual + selector): **55,029,090** (Gym 3D) and **37,050,703**
-(Gym Aero). The selectors made 3,211,264 and 1,212,416 decisions. The MuJoCo Aero setting runs the same
-Aero experts and selector inside MuJoCo, so it has the same counts. SDRL-Rule reuses the frozen experts
-and adds no reinforcement-learning steps.
-
 ### Interaction budget and comparison target
 
 | Environment | Pure RL | Residual RL | SDRL-NN selector | SDRL total / comparison budget target |
@@ -59,11 +54,6 @@ and adds no reinforcement-learning steps.
 | MuJoCo 3D | 18,022,400 | 8,028,160 | 7,007,816 | 33,058,376 |
 | MuJoCo Aero | 8,000,000 | 23,000,000 | 6,050,703 | 37,050,703 |
 
-The first three columns are recorded environment interactions for the released SDRL components.
-The last column is their sum and the requested equal-budget target for comparison methods.
-It does not relabel the released 48M / 24M baseline checkpoints as runs trained to that target;
-their actual counts and backend remain in the checkpoint manifests and the
-[release alignment record](docs/release_alignment.md).
 
 ### Main settings
 
