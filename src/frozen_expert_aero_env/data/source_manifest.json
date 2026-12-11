@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "domain": "aero",
+  "purpose": "Integrity manifest for the English standalone domain release.",
+  "original_files_unchanged": false,
+  "changes": "Train/test only. Case IDs, seeds and reference digests retained. Split metadata updated. Eq. (7) process reward applies to all transitions.",
+  "frozen_files": [
+    {
+      "path": "_frozen/audit_utils.py",
+      "bytes": 715,
+      "sha256": "5814cc4aeaab4b54de3be216c64676a3fb344847edb9ed1b8b13b9c85141e080"
+    },
+    {
+      "path": "_frozen/external_env.py",
+      "bytes": 3712,
+      "sha256": "643a129124e58c4b1caa169930462830e908d829f57478b28f2d38e2e9c70952",
+      "byte_identical": false
+    },
+    {
+      "path": "_frozen/pn_control.py",
+      "bytes": 2439,
+      "sha256": "65294028f2c58b07b93acd59c79f3b88247af2af399cf5e3c532f989b02e0f13"
+    },
+    {
+      "path": "_frozen/reward_trace.py",
+      "bytes": 2208,
+      "sha256": "6f612272c6ee18fe898e5ce4b601784415efb743c4f37c1d3c86d32001df2dfd"
+    },
+    {
+      "path": "_frozen/source/env/3d_aero/model1_pursuit_evasion_gym_3d_pure_rl_aero_h2500_aligned.py",
+      "bytes": 23338,
+      "sha256": "2940a1933bac169286d09c39209083b82ade2afacd3d5b7a4f94abe16e720405",
+      "byte_identical": false
+    },
+    {
+      "path": "_frozen/source/sns_base_env.py",
+      "bytes": 6827,
+      "sha256": "c274f552eb0750d4baee891539f6cc3969bcdf46f7af2cc47022aaa387247628",
+      "byte_identical": false
+    },
+    {
+      "path": "data/banks/aero_initial_reference.json",
+      "bytes": 117892,
+      "sha256": "3b95b820632398c32ab33161717889f5720b5cff4f48084acaff1ad54405c6a6"
+    },
+    {
+      "path": "data/banks/common_aero_train.json",
+      "bytes": 160672,
+      "sha256": "6f5341d3fd18d378d73db9f3bdb3a62c395e3fa984bbf9f1577ff115481e453d",
+      "byte_identical": false
+    },
+    {
+      "path": "data/banks/common_aero_test.json",
+      "bytes": 158672,
+      "sha256": "f607bd7dbf4d9971bcd204c34ba3c714bf182b027a6ac96e766e18822ca11138",
+      "byte_identical": false
+    }
+  ]
+}
