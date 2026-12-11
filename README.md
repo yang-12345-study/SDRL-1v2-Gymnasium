@@ -70,9 +70,10 @@ residual expert command minus the pure expert command (34 or 44 entries).
 The selected expert updates its command at every simulation update. The selector receives the cumulative task reward
 within the decision window. Both experts retain process rewards at termination.
 
-Run from the repository root. Enter the values for Pure RL, Residual RL and
-SDRL-NN when prompted. The two standalone baselines each match the actual
-combined training effort of the three components.
+Run from the repository root. Enter the allocations for Pure RL, Residual RL and
+SDRL-NN when prompted, or supply `--limits PURE RESIDUAL SELECTOR`. Their sum must
+be 84,000,000 for 3D or 52,000,000 for Aero. Each standalone baseline uses the
+configured total automatically, including when run separately with `--stage`.
 
 ```bash
 for domain in 3d aero; do
@@ -99,6 +100,31 @@ factorial case banks, LLM extraction workflow and historical model weights are
 outside this release.
 
 Scenario ranges for each band are listed in [docs/environment.md](docs/environment.md).
+
+## Training interaction budgets
+
+Budgets count underlying environment interactions summed over workers, per environment
+and training seed. The SDRL total is the sum of Pure RL, Residual RL and SDRL-NN
+selector training. Each independently trained Pure RL or Residual RL baseline
+receives that full total.
+
+| Environment | SDRL total | Each standalone baseline |
+|---|---:|---:|
+| Gym 3D | 84,000,000 | 84,000,000 |
+| Gym Aero | 52,000,000 | 52,000,000 |
+| MuJoCo 2D | 11,000,000 | 11,000,000 |
+| MuJoCo 3D | 43,000,000 | 43,000,000 |
+| MuJoCo Aero | 72,000,000 | 72,000,000 |
+
+The machine-readable settings are in [configs/training_budgets.json](configs/training_budgets.json).
+Stage allocations remain user inputs. For a complete run, their sum must match
+the total above; single-stage runs require the user to keep the three allocations
+consistent with that total. These are training targets; saved run counters record
+actual interactions. They are not historical checkpoint counters.
+
+This repository provides training entry points for Gym 3D and Gym Aero.
+The MuJoCo entries are shared budget specifications; MuJoCo 3D/Aero training
+entry points are not included in the current releases.
 
 ## Related repositories
 

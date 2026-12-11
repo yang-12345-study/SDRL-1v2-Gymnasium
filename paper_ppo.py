@@ -5,7 +5,7 @@ if platform.machine().lower() in ('x86_64', 'amd64'):
     os.environ.setdefault('OPENBLAS_CORETYPE', 'Prescott')
 
 import argparse
-from runtime_inputs import collect
+from runtime_inputs import budget_for, collect
 import importlib
 import json
 from pathlib import Path
@@ -242,7 +242,16 @@ def main():
     stages = STAGES if args.stage=='all' else STAGES[:3] if args.stage=='sdrl' else (args.stage,)
     if args.mode == 'train':
         requested = stages[:3] if args.stage == 'all' else stages
-        values = collect(parser, requested, args.limits)
+        budget = budget_for('gym_' + args.domain)
+        if args.stage.startswith('standalone_'):
+            values = collect(parser, requested,
+                             args.limits if args.limits is not None else [budget['standalone_each']],
+                             expected_total=budget['standalone_each'])
+        else:
+            values = collect(parser, requested, args.limits,
+                             expected_total=budget['sdrl_total'] if len(requested) == 3 else None)
+            if len(requested) == 1 and values[0] >= budget['sdrl_total']:
+                parser.error('A component budget must leave positive budgets for the other two stages.')
         limits = dict(zip(requested, values))
         root.mkdir(parents=True, exist_ok=True)
     elif args.limits is not None:
@@ -250,8 +259,11 @@ def main():
     for stage in stages:
         if args.mode == 'train':
             if stage not in limits:
-                limits[stage] = sum(json.loads((root/(key+'.json')).read_text())['environment_steps']
-                                    for key in STAGES[:3])
+                actual_total = sum(json.loads((root/(key+'.json')).read_text())['environment_steps']
+                                   for key in STAGES[:3])
+                if actual_total != budget['sdrl_total']:
+                    parser.error('Completed SDRL stages do not match the configured total budget.')
+                limits[stage] = budget['standalone_each']
             train(api, root, args.domain, stage, args.seed, limits[stage])
         else:
             evaluate(api, root, args.domain, stage, args.split or "test", args.cases)
