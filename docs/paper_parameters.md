@@ -216,9 +216,10 @@ their checkpoint files. The MuJoCo Aero setting runs these same Aero experts and
 same counts.
 
 **Configurations shipped in `configs/`.** The files in `configs/lowlevel/` and `configs/sdrl/` are the
-defaults of the shared-reward training release (train-set development support, 4 workers, 5,000,000 steps); they are not the
-settings of the published checkpoints. The settings of the published checkpoints are the tables above
-and `configs/lowlevel/` and `configs/sdrl/`.
+defaults of the shared-reward training release (train-set development support, 4 workers, 5,000,000 steps).
+They do not reproduce the published checkpoints. The published checkpoint settings are listed in the
+tables above and in [`paper_checkpoints.json`](paper_checkpoints.json); the original checkpoint files
+remain the source for their recorded counters and sampler supports.
 
 ## Baseline configurations
 

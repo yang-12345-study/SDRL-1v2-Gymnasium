@@ -16,6 +16,7 @@
 | scripts/smoke_pipeline.py | Actual short expert training, registration, and SDRL training for both domains |
 | tests/ | Original physics parity, shared-reward action matching, paired configurations, and smoke-expert rejection |
 | weights/ | Published parameters of the reported experts, selectors and Aero PPO baselines |
+| docs/paper_checkpoints.json | Published checkpoint settings, paper train/test roles, archived sampler supports and counters |
 | docs/paper_parameters.md | Scene, observation, PPO, reward and baseline settings of the reported models |
 | docs/source_provenance.json | Source origins and adaptation scope |
 | docs/validation/ | Actual release check results |

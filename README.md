@@ -25,6 +25,7 @@ See the [paper protocol and published checkpoint settings](docs/release_alignmen
 |---|---|
 | [`weights/`](weights/README.md) | Parameters of the reported models: the two experts and SDRL-NN for Gym 3D and Gym Aero, and the two single-policy Aero PPO baselines. Expert and selector models as plain numpy arrays (`weights.npz` + `model.json`) and as the original training checkpoint and normalizer. |
 | [`docs/paper_parameters.md`](docs/paper_parameters.md) | All settings of the reported models: scene ranges, observation layout, released selector input, PPO settings, reward coefficients, interaction steps, baseline configurations. Each entry names the source file that implements it. |
+| [`docs/paper_checkpoints.json`](docs/paper_checkpoints.json) | Checkpoint settings, paper train/test role, archived sampler support and counters read from the published files. |
 | `src/frozen_expert_3d_env/`, `src/frozen_expert_aero_env/` | The two environments: original physics, scenario sampler (train set and test set), PN control, and fixed case banks with 1,000 cases per source support. |
 | `src/sdrl_gym/` | Training code: low-level experts (`train_lowlevel.py`), expert registration (`register_experts.py`), selector (`train_sdrl.py`), frozen-expert runtime and selector features (`gate_runtime.py`). |
 | `configs/lowlevel/`, `configs/sdrl/` | Training configurations of the shared-reward code release (see the note below). |
@@ -33,7 +34,7 @@ See the [paper protocol and published checkpoint settings](docs/release_alignmen
 
 ## Reported models at a glance
 
-| Model | Directory | Input | Output | Hidden layers | Training data | Actual published checkpoint steps |
+| Model | Directory | Input | Output | Hidden layers | Training role | Actual published checkpoint steps |
 |---|---|---:|---|---|---|---:|
 | Gym 3D Pure RL | `weights/gym_3d/expert0` | 28 | 2 continuous | 256, 256 | Train set | 5,013,504 |
 | Gym 3D Residual RL | `weights/gym_3d/expert1` | 28 | 2 continuous (residual) | 256, 256 | Train set | 34,000,000 |
@@ -95,8 +96,8 @@ Its dimension is 34 for Gym 3D and 44 for Gym Aero.
 The training code in `src/sdrl_gym/` and the files in `configs/` are the **shared-reward code release**:
 both experts use the Pure reward, all models use the train-set development support with 4 workers for 5,000,000 steps. These
 defaults are **not** the settings of the published checkpoints, which differ in training distribution,
-worker count, rollout length, entropy coefficient and the Residual reward. To reproduce or inspect a
-models with the shared-reward code, use the settings in [`docs/paper_parameters.md`](docs/paper_parameters.md)
+worker count, rollout length, entropy coefficient and the Residual reward. To reproduce the shared-reward
+code release or inspect a model trained with it, use [`docs/paper_parameters.md`](docs/paper_parameters.md)
 and the configurations in `configs/lowlevel/` and `configs/sdrl/`. Published checkpoint step counts are
 listed separately in the model tables above.
 
@@ -202,13 +203,17 @@ runs.
 import numpy as np
 from frozen_expert_3d_env import make_training_env
 
-env = make_training_env(variant="pn_residual", band="medium", scenario_seed=0)
+# Easy is the expert-training support within the paper's train-set role.
+env = make_training_env(variant="pn_residual", band="easy", scenario_seed=0)
 try:
     obs, info = env.reset(seed=0)
     obs, reward, terminated, truncated, info = env.step(np.zeros(2, np.float32))
 finally:
     env.close()
 ```
+
+The checkpoint metadata records the paper role as `train set` and keeps each archived sampler support
+separately in `training_distribution`.
 
 For Aero, import `make_training_env` from `frozen_expert_aero_env`. Both factories expose `pure` and
 `pn_residual`. Observations are the scaled physical features listed in

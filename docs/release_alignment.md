@@ -51,9 +51,10 @@ Original run metadata and checkpoint files are retained unchanged.
 
 ## Published model settings
 
+- [Checkpoint settings and archived sampler supports](paper_checkpoints.json).
 - [Environment and model parameters](paper_parameters.md).
 - [Current shared-reward training configurations](../configs/lowlevel/ and ../configs/sdrl/).
 
 ## Archived training supports
 
-The machine-readable checkpoint metadata retains the original sampling supports: experts use `easy`, airborne selectors use `medium`, and final evaluation uses `hard`. Planar D8 uses `train`, `mid` and `test`. These archived supports are not identical distributions; grouping them by train/test role does not change the original runs.
+The machine-readable checkpoint metadata records both the paper role (`training_role`) and archived sampler label (`training_distribution`). The reported Gym experts and selectors have the train-set role; their original supports remain `easy` and `medium`, respectively. MuJoCo 3D experts use `easy` and its selector uses `medium`; planar D8 experts use `train` and its selector uses `mid`. These sampler supports remain recorded without treating them as identical distributions.
