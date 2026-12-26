@@ -243,15 +243,15 @@ def main():
     if args.mode == 'train':
         requested = stages[:3] if args.stage == 'all' else stages
         budget = budget_for('gym_' + args.domain)
-        if args.stage.startswith('standalone_'):
-            values = collect(parser, requested,
-                             args.limits if args.limits is not None else [budget['standalone_each']],
-                             expected_total=budget['standalone_each'])
-        else:
-            values = collect(parser, requested, args.limits,
-                             expected_total=budget['sdrl_total'] if len(requested) == 3 else None)
-            if len(requested) == 1 and values[0] >= budget['sdrl_total']:
-                parser.error('A component budget must leave positive budgets for the other two stages.')
+        targets = dict(pure=budget['pure_rl'], pn_residual=budget['residual_rl'],
+                       sdrl_nn=budget['sdrl_nn'], standalone_pure=budget['standalone_each'],
+                       standalone_pn_residual=budget['standalone_each'])
+        component = len(requested) == 1 and not args.stage.startswith('standalone_')
+        values = collect(parser, requested, args.limits,
+                         defaults=[targets[stage] for stage in requested],
+                         expected_total=None if component else budget['sdrl_total'])
+        if component and values[0] > budget['sdrl_total'] - 2:
+            parser.error('A component budget must leave positive budgets for the other two stages.')
         limits = dict(zip(requested, values))
         root.mkdir(parents=True, exist_ok=True)
     elif args.limits is not None:
