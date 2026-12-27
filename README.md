@@ -125,8 +125,3 @@ These targets do not describe historical checkpoints.
 This repository provides training entry points for Gym 3D and Gym Aero.
 The MuJoCo entries are shared budget specifications; MuJoCo 3D/Aero training
 entry points are not included in the current releases.
-
-## Related repositories
-
-- [SDRL-1v2-MuJoCo](https://github.com/yang-12345-study/SDRL-1v2-MuJoCo): planar MuJoCo task used for the physical-robot experiments
-- [SDRL-MuJoCo-RealRobot-Videos](https://github.com/yang-12345-study/SDRL-MuJoCo-RealRobot-Videos): simulation and physical-robot videos
